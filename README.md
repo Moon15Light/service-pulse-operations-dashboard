@@ -2,6 +2,8 @@
 
 An operations overview for the supplied 30-day service usage dataset. The page opens on the latest seven days, with traffic, error rate, spend, a daily error trend and a watch list. Select a watched service to investigate it. The service table is sorted by error rate and supports search.
 
+[Open the live dashboard](https://moon15light.github.io/service-pulse-operations-dashboard/)
+
 ## Run
 
 Requires Python 3.10 or newer. No packages or build step are needed.
@@ -49,6 +51,8 @@ curl "http://127.0.0.1:8000/api/usage?service=search&start=2026-10-24&end=2026-1
 - `app.py` serves the API and static page using the Python standard library.
 - `static/` contains the HTML, styles and browser-side aggregation.
 - `tests/` contains the unit and HTTP tests.
+
+The hosted demo in `docs/` uses a static snapshot of the prepared API response. After changing the app or data, run `python export_demo.py` to regenerate it.
 
 ## What I would change next
 
