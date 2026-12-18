@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service Pulse | Operations overview</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <div class="brand"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 17h6l4-10 6 19 4-9h6"/></svg></span><span>Service Pulse</span></div>
+      <span class="divider"></span><span class="workspace">Operations console</span>
+      <span class="environment"><i></i> Dataset workspace</span>
+    </div>
+  </header>
+  <main>
+    <section class="intro">
+      <div><div class="eyebrow"><span class="eyebrow-line"></span> DAILY OPERATIONS</div>
+      <h1>Operations overview</h1>
+      <p class="subtitle">A focused view of traffic, reliability and spend across services.</p></div>
+      <div class="coverage"><span class="coverage-icon" aria-hidden="true">◷</span><div><small>Data through</small><strong id="through">Loading…</strong></div></div>
+    </section>
+    <section class="filters" aria-label="Dashboard filters">
+      <div class="filter-group"><label for="service">Service</label><select id="service"><option value="">All services</option></select></div>
+      <div class="filter-group"><label for="period">Date range</label><select id="period"><option value="7">Last 7 days</option><option value="14">Last 14 days</option><option value="30">All 30 days</option><option value="custom">Custom range</option></select></div>
+      <div id="custom" class="custom" hidden><div class="filter-group"><label for="start">From</label><input type="date" id="start"></div><div class="filter-group"><label for="end">To</label><input type="date" id="end"></div></div>
+      <div class="range-note" id="range-note"></div>
+    </section>
+    <div id="error" role="alert" hidden></div>
+    <section class="kpis" aria-label="Key metrics">
+      <article class="kpi"><div class="kpi-label"><span class="metric-icon blue">↗</span> Requests</div><strong id="requests">—</strong><div id="requests-change" class="change"></div></article>
+      <article class="kpi"><div class="kpi-label"><span class="metric-icon amber">!</span> Error rate</div><strong id="rate">—</strong><div id="rate-change" class="change"></div></article>
+      <article class="kpi"><div class="kpi-label"><span class="metric-icon mint">$</span> Spend</div><strong id="cost">—</strong><div id="cost-change" class="change"></div></article>
+    </section>
+    <div class="analysis-grid">
+      <section class="panel chart-panel">
+        <div class="panel-head"><div><div class="section-kicker">TREND</div><h2>Daily error rate</h2></div><span class="chart-tag"><i></i> Error rate</span></div>
+        <p class="panel-copy">Errors as a share of requests, by day.</p>
+        <div id="chart" class="chart" aria-label="Daily error rate chart"></div>
+      </section>
+      <section class="panel attention">
+        <div class="section-kicker">PRIORITY WATCH</div><h2>Needs attention</h2>
+        <p class="panel-copy">Increases of at least 0.05 pp vs. the preceding period. Select a service to investigate.</p>
+        <div id="watch"></div>
+      </section>
+    </div>
+    <section class="panel table-panel">
+      <div class="table-head"><div><div class="section-kicker">BREAKDOWN</div><h2>Service performance</h2></div>
+        <div class="search-wrap"><label class="sr-only" for="search">Search services</label><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search services"></div>
+      </div>
+      <div class="table-scroll"><table><thead><tr><th>Service</th><th>Requests</th><th>Error rate</th><th>Daily p95 median</th><th>Spend</th><th>Rate change</th></tr></thead><tbody id="services"></tbody></table></div>
+    </section>
+    <footer><span>Service Pulse · Usage analytics</span><span id="quality"></span></footer>
+  </main>
+</body>
+</html>
